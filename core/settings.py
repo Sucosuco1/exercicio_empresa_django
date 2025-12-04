@@ -45,6 +45,12 @@ INSTALLED_APPS = [
     # apps do projeto
     'accounts',
 ]
+# settings.py
+
+AUTHENTICATION_BACKENDS = [
+    'django.contrib.auth.backends.ModelBackend', 
+    'core.backend.EmailBackend',                
+]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

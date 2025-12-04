@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>Olá, {{ user.username }}</h1>
+    <p>Você é admin, parabéns.</p>
+    <a href="{% url 'admin:auth_user_add' %}" class="btn btn-success" target="_blank">
+    ➕ Adicionar Novo Usuário
+</a>
+
+<a href="{% url 'admin:auth_user_changelist' %}" class="btn btn-primary" target="_blank">
+    👥 Ver Todos os Usuários
+</a>
+{% endblock %}

@@ -29,34 +29,26 @@ from django.contrib import messages
 
 def login_view(request):
     if request.method == 'POST':
-        # O formulário manda 'email' e 'senha'
         email_recebido = request.POST.get('email')
         senha_recebida = request.POST.get('senha')
 
-        # O truque: passamos o email no parâmetro 'username' do authenticate
-        # O nosso EmailBackend vai receber isso e buscar pelo email!
         user = authenticate(request, username=email_recebido, password=senha_recebida)
 
         if user is not None:
             login(request, user)
             
-            # --- LÓGICA DE REDIRECIONAMENTO (O Guardinha de Trânsito) ---
             
-            # 1. É Gerente? (Verifica Grupo)
             if user.groups.filter(name='Gerente').exists():
-                return redirect('gerencia') # Nome da rota do gerente
+                return redirect('gerencia') 
             
-            # 2. É Administrador? (Superusuário)
             elif user.is_superuser:
-                return redirect('admin') # Ou uma dashboard própria
+                return redirect('admin')
             
-            # 3. É Usuário Comum? (Sobrou)
             else:
-                return redirect('comum') # Nome da rota comum
+                return redirect('comum') 
                 
         else:
-            # Se user for None (senha errada ou email não existe)
-            messages.error(request, "E-mail ou senha inválidos, meu owner!")
+            messages.error(request, "E-mail ou senha inválido")
     
     return render(request, 'login.html')
 

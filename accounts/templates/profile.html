@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}Meu Perfil{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <div class="display-1 mb-2">
+                        opa
+                    </div>
+                    <h2 class="mb-0">{{ user.username }}</h2>
+                    <p class="mb-0">{{ user.email }}</p>
+                    
+                    <div class="mt-2">
+                        {% if user.is_superuser %}
+                            <span class="badge bg-warning text-dark">Administrador</span>
+                        {% endif %}
+                        
+                        {% for group in user.groups.all %}
+                            {% if group.name == 'gerente' %}
+                                <span class="badge bg-info text-dark">Gerente</span>
+                            {% endif %}
+                        {% endfor %}
+                        
+                        {% if not user.is_superuser and not user.groups.exists %}
+                            <span class="badge bg-light text-dark">Usuário Comum</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="card-body p-4">
+                    <h4 class="text-muted border-bottom pb-2">Dados Pessoais</h4>
+
+                    {% if pessoa %}
+                        <div class="row g-3 mt-1">
+                            <div class="col-md-6">
+                                <strong>Nome Completo:</strong>
+                                <p class="text-muted">{{ pessoa.nome }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <strong>CPF:</strong>
+                                <p class="text-muted">{{ pessoa.cpf }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Telefone:</strong>
+                                <p class="text-muted">{{ pessoa.telefone }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Data de Nascimento:</strong>
+                                <p class="text-muted">{{ pessoa.data_nascimento|date:"d/m/Y" }}</p>
+                            </div>
+                        </div>
+
+                        <h4 class="text-muted border-bottom pb-2 mt-4">Meus Endereços</h4>
+                        {% if pessoa.endereco_set.all %}
+                            <ul class="list-group mt-3">
+                                {% for end in pessoa.endereco_set.all %}
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <strong>{{ end.rua }}, {{ end.numero }}</strong>
+                                            <br>
+                                            <small class="text-muted">{{ end.bairro }} - {{ end.cidade }}/{{ end.estado }}</small>
+                                        </div>
+                                        <span class="badge bg-secondary">{{ end.cep }}</span>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <div class="alert alert-warning mt-3">
+                                Nenhum endereço cadastrado para este perfil.
+                            </div>
+                        {% endif %}
+
+                    {% else %}
+                        <div class="alert alert-info mt-3 text-center">
+                            <p class="mb-0">
+                                Você tem um login de acesso (<strong>{{ user.username }}</strong>), 
+                                mas seus dados detalhados (CPF, Endereço) ainda não foram vinculados a uma ficha de "Pessoa".
+                            </p>
+                            <br>
+                            {% if user.is_superuser %}
+                            <a href="/admin" class="btn btn-sm btn-primary">Ir ao Admin vincular</a>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div class="card-footer text-center bg-light">
+                    <a href="{% url 'home' %}" class="btn btn-outline-secondary">Voltar para Home</a>
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

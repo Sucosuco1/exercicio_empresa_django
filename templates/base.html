@@ -17,6 +17,19 @@
     {% else %}
         <li class="nav-item"><a href="{% url 'login' %}" class="nav-link">Entrar</a></li>
     {% endif %}
+    {% if user.is_authenticated %}
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'profile' %}">
+                 Meu Perfil ({{ user.username }})
+            </a>
+        </li>
+        <li class="nav-item">
+            <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn nav-link" style="border:none; background:none;">Sair</button>
+            </form>
+        </li>
+    {% endif %}
     </ul>
     </nav>
 
